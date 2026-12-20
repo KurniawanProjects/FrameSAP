@@ -46,6 +46,12 @@ FS.saveFile = async (blob, filename) => {
 
 /* ---------- Template bawaan ---------- */
 FS.BUILTIN = [
+  { id:'cherry', name:'Cherry Player', tag:'Playful', w:1012, h:1800, slots:[[537,471,359,360],[541,861,363,361],[545,1250,364,362]] },
+  { id:'pocket', name:'Denim Pocket', tag:'Aesthetic', w:1012, h:1800, slots:[[265,225,383,282],[296,506,385,284],[329,789,384,285]] },
+  { id:'polcam', name:'Polaroid Film', tag:'Playful', w:1012, h:1800, slots:[[382,744,310,244],[411,995,309,242],[438,1245,309,240],[466,1492,308,238]] },
+  { id:'gingred', name:'Red Gingham', tag:'Playful', w:704, h:1800, slots:[[163,99,405,415],[160,664,406,417],[162,1231,407,418]] },
+  { id:'redcam', name:'Red Camera', tag:'Aesthetic', w:1012, h:1800, slots:[[223,302,379,311],[258,767,371,288],[246,1222,418,342]] },
+  { id:'bluecam', name:'Blue Camera', tag:'Aesthetic', w:1012, h:1800, slots:[[212,263,436,381],[200,777,417,340],[239,1232,451,405]] },
   { id:'hollywood', name:'Hollywood', tag:'Klasik', w:1012, h:1800, slots:[[257,170,452,472],[257,673,452,442],[258,1148,451,443]] },
   { id:'classical', name:'Classical Ticket', tag:'Klasik', w:606, h:1800, slots:[[92,385,436,329],[91,773,436,329],[89,1161,436,329]] },
   { id:'maroon', name:'Maroon Pin', tag:'Aesthetic', w:963, h:1800, slots:[[202,42,589,457],[202,540,589,456],[202,1040,589,457]] },
