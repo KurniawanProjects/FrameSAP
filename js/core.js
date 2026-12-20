@@ -46,6 +46,14 @@ FS.saveFile = async (blob, filename) => {
 
 /* ---------- Template bawaan ---------- */
 FS.BUILTIN = [
+  { id:'hollywood', name:'Hollywood', tag:'Klasik', w:1012, h:1800, slots:[[257,170,452,472],[257,673,452,442],[258,1148,451,443]] },
+  { id:'classical', name:'Classical Ticket', tag:'Klasik', w:606, h:1800, slots:[[92,385,436,329],[91,773,436,329],[89,1161,436,329]] },
+  { id:'maroon', name:'Maroon Pin', tag:'Aesthetic', w:963, h:1800, slots:[[202,42,589,457],[202,540,589,456],[202,1040,589,457]] },
+  { id:'gingham', name:'Blue Gingham', tag:'Playful', w:1012, h:1800, slots:[[53,0,348,248],[54,278,348,345],[50,664,354,352],[49,1048,354,350],[48,1431,355,352]] },
+  { id:'denim2', name:'Denim Bow', tag:'Playful', w:1012, h:1800, slots:[[464,299,414,269],[464,584,414,269],[464,869,414,270],[464,1154,414,270]] },
+  { id:'lilly', name:'Lilly Pink', tag:'Aesthetic', w:601, h:1800, slots:[[66,72,463,306],[67,423,463,305],[69,774,463,306],[70,1126,463,305]] },
+  { id:'checker', name:'Teddy Checker', tag:'Playful', w:747, h:1800, slots:[[64,89,639,381],[64,552,639,381],[64,1023,639,381]] },
+  { id:'polaroid', name:'Polaroid Collage', tag:'Klasik', w:1100, h:1477, slots:[[474,358,329,331],[498,694,332,330],[522,1029,333,331]] },
   { id:'glass',    name:'Glass Garden',  tag:'Aesthetic', slots:[[100,237,400,400],[97,674,406,413],[100,1153,395,398]] },
   { id:'lace',     name:'Lace Night',    tag:'Aesthetic', slots:[[84,81,438,531],[84,635,438,531],[84,1188,438,531]] },
   { id:'film',     name:'Film Roll',     tag:'Klasik',    slots:[[68,2,467,548],[68,588,467,623],[68,1250,467,548]] },

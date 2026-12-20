@@ -53,7 +53,7 @@ FS.pages.beranda = {
     const row = $('#showRow'); row.innerHTML = '';
     for (const t of FS.all().slice(0, 8)) {
       const b = document.createElement('button'); b.className = 'tpl show';
-      b.innerHTML = `<div class="th"><img alt=""></div><b></b><small></small>`; $('b', b).textContent = t.name; $('small', b).textContent = t.slots.length + ' foto · ' + t.tag;
+      b.innerHTML = `<div class="th" style="aspect-ratio:${t.w}/${t.h}"><img alt=""></div><b></b><small></small>`; $('b', b).textContent = t.name; $('small', b).textContent = t.slots.length + ' foto · ' + t.tag;
       b.onclick = () => FS.pickTemplate(t); row.appendChild(b);
       FS.thumbFor(t).then(u => { $('img', b).src = u; });
     }
@@ -78,7 +78,7 @@ function renderTemplates(){
   list.forEach(t => {
     const wrap = document.createElement('div'); wrap.className = 'tplc-wrap';
     const b = document.createElement('button'); b.className = 'tplc' + (S.tpl && S.tpl.id === t.id ? ' on' : '');
-    b.innerHTML = `<div class="th ${t.w > t.h * .6 ? 'wide' : ''}"><img alt=""></div><b></b><small></small>`;
+    b.innerHTML = `<div class="th" style="aspect-ratio:${t.w}/${t.h}"><img alt=""></div><b></b><small></small>`;
     $('b', b).textContent = t.name; $('small', b).textContent = t.slots.length + ' foto · ' + t.tag;
     b.onclick = () => FS.pickTemplate(t); wrap.appendChild(b);
     FS.thumbFor(t).then(u => { $('img', b).src = u; });
