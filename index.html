@@ -22,6 +22,7 @@
     <a href="#beranda" data-p="beranda">Beranda</a>
     <a href="#template" data-p="template">Template</a>
     <a href="#desain" data-p="desain">Desain frame</a>
+    <a href="#filter" data-p="filter">Filter wajah</a>
     <a href="#galeri" data-p="galeri">Galeri</a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="Ganti tema">🌙</button>
@@ -31,6 +32,7 @@
   <a href="#beranda" data-p="beranda"><span>🏠</span>Beranda</a>
   <a href="#template" data-p="template"><span>🖼️</span>Template</a>
   <a href="#desain" data-p="desain"><span>🎨</span>Desain</a>
+  <a href="#filter" data-p="filter"><span>✨</span>Filter</a>
   <a href="#galeri" data-p="galeri"><span>⭐</span>Galeri</a>
 </nav>
 
@@ -319,6 +321,45 @@
   </div>
 </div>
 
+<!-- ================= FILTER WAJAH ================= -->
+<div class="page" data-page="filter" hidden>
+  <div class="page-wrap">
+    <div class="page-head">
+      <div><h2>Filter wajah ✨</h2><p><span id="fxCount">25</span> filter lucu yang mengikuti wajahmu. Pilih satu, lalu jepret.</p></div>
+      <div class="head-actions"><a class="btn small primary" href="#template">🖼️ Ke photobooth</a></div>
+    </div>
+    <div class="fx-wrap">
+      <div class="card stage-card">
+        <div class="stage fx-stage" id="fxStage">
+          <canvas id="fxCv" width="1280" height="960"></canvas>
+          <video id="fxVideo" playsinline muted autoplay></video>
+          <div class="stage-empty" id="fxEmpty"><div class="empty-emoji">🤳</div><b>Kamera belum aktif</b><small>Izinkan kamera, atau pakai tombol “Foto pakai kamera HP” / “Upload foto” di bawah.</small></div>
+          <div class="stage-top"><span class="chip" id="fxName">Tanpa filter</span></div>
+          <div class="fx-hint" id="fxHint" hidden></div>
+          <div class="count" id="fxCnt" hidden></div>
+          <div class="flash" id="fxFlash"></div>
+        </div>
+        <div class="fx-strip" id="fxStrip" role="listbox" aria-label="Pilih filter"></div>
+        <div class="cam-actions" id="fxCtl">
+          <button class="btn small" id="fxFlip">🔄 Balik</button>
+          <button class="btn small" id="fxTimer">⏱️ Timer mati</button>
+          <button class="btn primary big" id="fxShot">📸 Jepret</button>
+          <button class="btn small accent" id="fxNative">📱 Foto pakai kamera HP</button>
+          <button class="btn small ghost" id="fxUpload">🖼️ Upload foto</button>
+        </div>
+        <div class="cam-actions" id="fxBar" hidden>
+          <button class="btn primary" id="fxSave">⬇️ Download</button>
+          <button class="btn" id="fxShare" hidden>📤 Bagikan</button>
+          <button class="btn ghost" id="fxAgain">🔁 Foto lagi</button>
+        </div>
+        <div class="notice" id="fxNotice" hidden></div>
+        <input type="file" id="fxNativeIn" accept="image/*" capture="user" hidden>
+        <input type="file" id="fxUploadIn" accept="image/*" hidden>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= GALERI ================= -->
 <div class="page" data-page="galeri" hidden>
   <div class="page-wrap">
@@ -362,6 +403,7 @@
 <script src="js/items.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/designer.js"></script>
+<script src="js/filters.js"></script>
 <script src="js/boot.js"></script>
 </body>
 </html>

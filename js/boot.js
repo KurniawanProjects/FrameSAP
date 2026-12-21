@@ -8,6 +8,7 @@ FS.loadCustom();
 FS.buildSteppers();
 FS.initPages();
 FS.initDesigner();
+FS.initFilters();
 FS.show(location.hash.slice(1) || 'beranda');
 Promise.all(FS.FONTS.map(f => document.fonts.load(`700 24px "${f}"`).catch(() => {}))).then(() => {
   if (FS.repaintAll) FS.repaintAll(); if (FS.repaintDesign) FS.repaintDesign();
