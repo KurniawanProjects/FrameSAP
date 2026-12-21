@@ -2,32 +2,34 @@
 (function(FS){
 'use strict';
 const { $, $$ } = FS;
-const TAU = Math.PI * 2, INK = '#1d1a2f';
+const TAU = Math.PI * 2, INK = '#1d1a2f', SOFT = 'rgba(38,26,52,.5)';
+const sk = (st, lw) => (st === INK ? SOFT : st);
+const sw = (st, lw, d) => (st === INK ? (lw || d) * .7 : (lw || d));
 
 /* ============ primitif gambar (satuan: 1 = lebar wajah) ============ */
 function ell(c, x, y, rx, ry, fill, stroke, lw, rot = 0){
   c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU);
   if (fill) { c.fillStyle = fill; c.fill(); }
-  if (stroke) { c.lineWidth = lw || .012; c.strokeStyle = stroke; c.stroke(); }
+  if (stroke) { c.lineWidth = sw(stroke, lw, .012); c.strokeStyle = sk(stroke); c.stroke(); }
 }
 function poly(c, pts, fill, stroke, lw){
   c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
   if (fill) { c.fillStyle = fill; c.fill(); }
-  if (stroke) { c.lineWidth = lw || .012; c.lineJoin = 'round'; c.strokeStyle = stroke; c.stroke(); }
+  if (stroke) { c.lineWidth = sw(stroke, lw, .012); c.lineJoin = 'round'; c.strokeStyle = sk(stroke); c.stroke(); }
 }
 function starPath(c, x, y, R, r, n = 5, rot = -Math.PI / 2){
   c.beginPath();
   for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, d = i % 2 ? r : R; i ? c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d) : c.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
   c.closePath();
 }
-function star(c, x, y, R, fill, stroke, lw, rot){ starPath(c, x, y, R, R * .45, 5, rot); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.lineWidth = lw || .01; c.lineJoin = 'round'; c.strokeStyle = stroke; c.stroke(); } }
+function star(c, x, y, R, fill, stroke, lw, rot){ starPath(c, x, y, R, R * .45, 5, rot); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.lineWidth = sw(stroke, lw, .01); c.lineJoin = 'round'; c.strokeStyle = sk(stroke); c.stroke(); } }
 function sparkle(c, x, y, R, fill){ starPath(c, x, y, R, R * .2, 4, 0); c.fillStyle = fill; c.fill(); }
 function heart(c, x, y, s, fill, stroke, lw){
   c.beginPath(); c.moveTo(x, y + s * .9);
   c.bezierCurveTo(x - s * 1.4, y + s * .1, x - s * .7, y - s * .95, x, y - s * .35);
   c.bezierCurveTo(x + s * .7, y - s * .95, x + s * 1.4, y + s * .1, x, y + s * .9); c.closePath();
   if (fill) { c.fillStyle = fill; c.fill(); }
-  if (stroke) { c.lineWidth = lw || .01; c.lineJoin = 'round'; c.strokeStyle = stroke; c.stroke(); }
+  if (stroke) { c.lineWidth = sw(stroke, lw, .01); c.lineJoin = 'round'; c.strokeStyle = sk(stroke); c.stroke(); }
 }
 function flower(c, x, y, r, petal, mid, n = 5, rot = 0){
   for (let i = 0; i < n; i++) { const a = rot + i * TAU / n; ell(c, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, r * .5, r * .36, petal, INK, .006, a); }
@@ -49,7 +51,7 @@ const FILTERS = [
    line(c, [[a.L.x - .17, a.L.y], [a.L.x - .3, a.L.y + .03]], '#c9972b', .02); line(c, [[a.R.x + .17, a.R.y], [a.R.x + .3, a.R.y + .03]], '#c9972b', .02);
  }},
  { id:'kacamata-hitam', name:'Kacamata hitam', ico:'🕶️', draw(c, a){
-   [a.L, a.R].forEach(e => { const g = c.createLinearGradient(0, e.y - .12, 0, e.y + .14); g.addColorStop(0, '#2b2740'); g.addColorStop(1, '#0c0b16'); rrect(c, e.x - .21, e.y - .12, .42, .25, .09); c.fillStyle = g; c.fill(); c.lineWidth = .014; c.strokeStyle = INK; c.stroke();
+   [a.L, a.R].forEach(e => { const g = c.createLinearGradient(0, e.y - .12, 0, e.y + .14); g.addColorStop(0, '#2b2740'); g.addColorStop(1, '#0c0b16'); rrect(c, e.x - .21, e.y - .12, .42, .25, .09); c.fillStyle = g; c.fill(); c.lineWidth = .014; c.strokeStyle = SOFT; c.stroke();
      line(c, [[e.x - .13, e.y - .06], [e.x - .02, e.y - .08]], 'rgba(255,255,255,.55)', .016); });
    line(c, [[a.L.x + .21, a.L.y - .06], [a.R.x - .21, a.R.y - .06]], INK, .03);
    line(c, [[a.L.x - .21, a.L.y - .06], [a.L.x - .34, a.L.y - .03]], INK, .025); line(c, [[a.R.x + .21, a.R.y - .06], [a.R.x + .34, a.R.y - .03]], INK, .025);
@@ -62,7 +64,7 @@ const FILTERS = [
  { id:'telinga-anjing', name:'Anjing lucu', ico:'🐶', draw(c, a, t){
    [-1, 1].forEach(s => { ell(c, s * .5, a.F.y + .22, .13, .3, '#a8693a', INK, .014, s * .22); ell(c, s * .5, a.F.y + .24, .07, .2, '#7a4524', null, 0, s * .22); });
    ell(c, 0, a.N.y + .005, .075, .055, '#1d1a2f'); ell(c, -.02, a.N.y - .015, .02, .012, 'rgba(255,255,255,.7)');
-   if (a.mo > .25) { const l = .05 + a.mo * .22 + Math.sin(t * 9) * .012; c.beginPath(); c.ellipse(0, a.M.y + .03 + l * .4, .075, l, 0, 0, TAU); c.fillStyle = '#ff6f9a'; c.fill(); c.lineWidth = .01; c.strokeStyle = INK; c.stroke(); line(c, [[0, a.M.y + .06], [0, a.M.y + .03 + l * .9]], '#d94a78', .008); }
+   if (a.mo > .25) { const l = .05 + a.mo * .22 + Math.sin(t * 9) * .012; c.beginPath(); c.ellipse(0, a.M.y + .03 + l * .4, .075, l, 0, 0, TAU); c.fillStyle = '#ff6f9a'; c.fill(); c.lineWidth = .01; c.strokeStyle = SOFT; c.stroke(); line(c, [[0, a.M.y + .06], [0, a.M.y + .03 + l * .9]], '#d94a78', .008); }
  }},
  { id:'mahkota-bunga', name:'Mahkota bunga', ico:'🌸', draw(c, a){
    const cols = ['#ff8fb8', '#fff3a6', '#c8a8ff', '#ffffff', '#ffb27a'];
@@ -73,7 +75,7 @@ const FILTERS = [
  { id:'mahkota-emas', name:'Mahkota emas', ico:'👑', draw(c, a, t){
    const y = a.F.y + .06, g = c.createLinearGradient(0, y - .35, 0, y); g.addColorStop(0, '#ffe27a'); g.addColorStop(1, '#e0a521');
    poly(c, [[-.3, y], [-.34, y - .32], [-.17, y - .17], [0, y - .4], [.17, y - .17], [.34, y - .32], [.3, y]], g, INK, .016);
-   rrect(c, -.31, y - .05, .62, .07, .02); c.fillStyle = '#e0a521'; c.fill(); c.lineWidth = .012; c.strokeStyle = INK; c.stroke();
+   rrect(c, -.31, y - .05, .62, .07, .02); c.fillStyle = '#e0a521'; c.fill(); c.lineWidth = .012; c.strokeStyle = SOFT; c.stroke();
    [[-.34, y - .32, '#ff5d8f'], [0, y - .4, '#5cc8ff'], [.34, y - .32, '#ff5d8f']].forEach(p => ell(c, p[0], p[1], .035, .035, p[2], INK, .008));
    sparkle(c, .22 + Math.sin(t * 3) * .03, y - .28, .05 + Math.sin(t * 5) * .015, '#fff');
  }},
@@ -120,11 +122,11 @@ const FILTERS = [
    [[-.36, y - .1], [.36, y - .05], [.1, y - .17]].forEach((p, i) => sparkle(c, p[0], p[1], .03 + Math.abs(Math.sin(t * 4 + i * 2)) * .035, '#fff6b0'));
  }},
  { id:'tanduk-setan', name:'Tanduk setan', ico:'😈', draw(c, a){
-   [-1, 1].forEach(s => { c.beginPath(); c.moveTo(s * .14, a.F.y + .14); c.bezierCurveTo(s * .3, a.F.y + .06, s * .26, a.F.y - .14, s * .4, a.F.y - .3); c.bezierCurveTo(s * .46, a.F.y - .1, s * .5, a.F.y + .08, s * .36, a.F.y + .2); c.closePath(); c.fillStyle = '#e4202f'; c.fill(); c.lineWidth = .014; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke(); line(c, [[s * .24, a.F.y + .08], [s * .33, a.F.y - .1]], 'rgba(255,255,255,.35)', .012); });
+   [-1, 1].forEach(s => { c.beginPath(); c.moveTo(s * .14, a.F.y + .14); c.bezierCurveTo(s * .3, a.F.y + .06, s * .26, a.F.y - .14, s * .4, a.F.y - .3); c.bezierCurveTo(s * .46, a.F.y - .1, s * .5, a.F.y + .08, s * .36, a.F.y + .2); c.closePath(); c.fillStyle = '#e4202f'; c.fill(); c.lineWidth = .014; c.strokeStyle = SOFT; c.lineJoin = 'round'; c.stroke(); line(c, [[s * .24, a.F.y + .08], [s * .33, a.F.y - .1]], 'rgba(255,255,255,.35)', .012); });
  }},
  { id:'topi-koboi', name:'Topi koboi', ico:'🤠', draw(c, a){
    const y = a.F.y + .06;
-   c.beginPath(); c.moveTo(-.3, y - .02); c.bezierCurveTo(-.32, y - .38, -.12, y - .42, -.08, y - .3); c.quadraticCurveTo(0, y - .24, .08, y - .3); c.bezierCurveTo(.12, y - .42, .32, y - .38, .3, y - .02); c.closePath(); c.fillStyle = '#9a5d2f'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.stroke();
+   c.beginPath(); c.moveTo(-.3, y - .02); c.bezierCurveTo(-.32, y - .38, -.12, y - .42, -.08, y - .3); c.quadraticCurveTo(0, y - .24, .08, y - .3); c.bezierCurveTo(.12, y - .42, .32, y - .38, .3, y - .02); c.closePath(); c.fillStyle = '#9a5d2f'; c.fill(); c.lineWidth = .016; c.strokeStyle = SOFT; c.stroke();
    rrect(c, -.3, y - .12, .6, .07, .02); c.fillStyle = '#3d2412'; c.fill();
    c.beginPath(); c.moveTo(-.7, y - .08); c.quadraticCurveTo(-.5, y + .1, 0, y + .06); c.quadraticCurveTo(.5, y + .1, .7, y - .08); c.quadraticCurveTo(.58, y - .0, .3, y - .03); c.lineTo(-.3, y - .03); c.quadraticCurveTo(-.58, y - .0, -.7, y - .08); c.closePath(); c.fillStyle = '#b8743c'; c.fill(); c.stroke();
    star(c, 0, y - .085, .04, '#ffd23c', INK, .005);
@@ -139,13 +141,13 @@ const FILTERS = [
    [a.L, a.R].forEach((e, i) => { ell(c, e.x, e.y, .155, .155, '#fff', INK, .018); const px = Math.sin(t * 2.3 + i) * .05, py = Math.cos(t * 1.7 + i) * .045; ell(c, e.x + px, e.y + py, .07, .07, INK); ell(c, e.x + px - .02, e.y + py - .025, .02, .02, '#fff'); });
  }},
  { id:'topi-santa', name:'Topi Santa', ico:'🎅', draw(c, a, t){
-   const y = a.F.y + .1; c.beginPath(); c.moveTo(-.34, y); c.bezierCurveTo(-.34, y - .36, -.04, y - .5, .24, y - .34); c.quadraticCurveTo(.44, y - .26, .44, y - .08); c.lineTo(.34, y); c.closePath(); c.fillStyle = '#e12b38'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+   const y = a.F.y + .1; c.beginPath(); c.moveTo(-.34, y); c.bezierCurveTo(-.34, y - .36, -.04, y - .5, .24, y - .34); c.quadraticCurveTo(.44, y - .26, .44, y - .08); c.lineTo(.34, y); c.closePath(); c.fillStyle = '#e12b38'; c.fill(); c.lineWidth = .016; c.strokeStyle = SOFT; c.lineJoin = 'round'; c.stroke();
    ell(c, .44, y - .06 + Math.sin(t * 3) * .01, .075, .075, '#fff', INK, .01);
    rrect(c, -.38, y - .06, .76, .12, .06); c.fillStyle = '#fff'; c.fill(); c.stroke();
  }},
  { id:'bajak-laut', name:'Bajak laut', ico:'🏴‍☠️', draw(c, a){
    const y = a.F.y + .1;
-   c.beginPath(); c.moveTo(-.38, y + .03); c.quadraticCurveTo(0, y - .26, .38, y + .03); c.lineTo(.38, y - .02 + .08); c.quadraticCurveTo(0, y - .14, -.38, y + .11); c.closePath(); c.fillStyle = '#d82b3a'; c.fill(); c.lineWidth = .014; c.strokeStyle = INK; c.stroke();
+   c.beginPath(); c.moveTo(-.38, y + .03); c.quadraticCurveTo(0, y - .26, .38, y + .03); c.lineTo(.38, y - .02 + .08); c.quadraticCurveTo(0, y - .14, -.38, y + .11); c.closePath(); c.fillStyle = '#d82b3a'; c.fill(); c.lineWidth = .014; c.strokeStyle = SOFT; c.stroke();
    [[-.2, y - .02], [0, y - .07], [.2, y - .02]].forEach(p => ell(c, p[0], p[1], .02, .02, '#fff'));
    poly(c, [[.34, y + .06], [.52, y + .2], [.46, y + .26], [.3, y + .12]], '#d82b3a', INK, .01);
    line(c, [[a.R.x + .2, a.R.y - .17], [a.L.x - .17, a.L.y - .3 + .27]], '#2b2740', .02);
@@ -187,8 +189,8 @@ const FILTERS = [
    c.save(); c.translate(-.06, a.F.y + .06); c.rotate(-.14); ell(c, 0, -.08, .43, .17, '#c8283c', INK, .016); ell(c, -.12, -.12, .2, .05, 'rgba(255,255,255,.22)', null, 0, -.2); ell(c, .1, -.26, .03, .03, '#8e1626', INK, .008); rrect(c, -.37, -.03, .74, .06, .03); c.fillStyle = '#8e1626'; c.fill(); c.restore();
  }},
  { id:'headphone', name:'Headphone', ico:'🎧', draw(c, a, t){
-   c.beginPath(); c.arc(0, a.F.y + .58, .62, Math.PI * 1.02, Math.PI * 1.98); c.strokeStyle = INK; c.lineWidth = .075; c.lineCap = 'round'; c.stroke(); c.strokeStyle = '#ff5d8f'; c.lineWidth = .045; c.stroke();
-   [-1, 1].forEach(s => { rrect(c, s * .6 - .09, a.L.y - .14, .18, .34, .08); c.fillStyle = '#ff5d8f'; c.fill(); c.lineWidth = .02; c.strokeStyle = INK; c.stroke(); ell(c, s * .6, a.L.y + .03, .045, .1, '#fff', null, 0); });
+   c.beginPath(); c.arc(0, a.F.y + .58, .62, Math.PI * 1.02, Math.PI * 1.98); c.strokeStyle = SOFT; c.lineWidth = .075; c.lineCap = 'round'; c.stroke(); c.strokeStyle = '#ff5d8f'; c.lineWidth = .045; c.stroke();
+   [-1, 1].forEach(s => { rrect(c, s * .6 - .09, a.L.y - .14, .18, .34, .08); c.fillStyle = '#ff5d8f'; c.fill(); c.lineWidth = .02; c.strokeStyle = SOFT; c.stroke(); ell(c, s * .6, a.L.y + .03, .045, .1, '#fff', null, 0); });
    const p = Math.abs(Math.sin(t * 5)); [0, 1, 2].forEach(i => { c.globalAlpha = Math.max(0, p - i * .25); c.beginPath(); c.arc(.62, a.L.y - .24 - i * .02, .06 + i * .05, Math.PI * 1.1, Math.PI * 1.9); c.strokeStyle = '#fff'; c.lineWidth = .014; c.stroke(); }); c.globalAlpha = 1;
  }},
  { id:'bunga-telinga', name:'Bunga di telinga', ico:'🌺', draw(c, a, t){
@@ -197,7 +199,7 @@ const FILTERS = [
    flower(c, x + sw, y, .15, '#ff6f9a', '#ffd23c', 6, .3); flower(c, x + .17, y + .14, .08, '#fff', '#ffb830', 5, .6); flower(c, x - .13, y + .16, .06, '#c8a8ff', '#ffd23c', 5);
  }},
  { id:'penyihir', name:'Topi penyihir', ico:'🧙', draw(c, a, t){
-   const y = a.F.y + .08; c.save(); c.translate(0, y); c.beginPath(); c.moveTo(-.34, 0); c.bezierCurveTo(-.3, -.3, -.12, -.5, .12, -.82); c.bezierCurveTo(.3, -.7, .24, -.55, .34, 0); c.closePath(); c.fillStyle = '#3d3aa8'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+   const y = a.F.y + .08; c.save(); c.translate(0, y); c.beginPath(); c.moveTo(-.34, 0); c.bezierCurveTo(-.3, -.3, -.12, -.5, .12, -.82); c.bezierCurveTo(.3, -.7, .24, -.55, .34, 0); c.closePath(); c.fillStyle = '#3d3aa8'; c.fill(); c.lineWidth = .016; c.strokeStyle = SOFT; c.lineJoin = 'round'; c.stroke();
    rrect(c, -.33, -.1, .66, .08, .02); c.fillStyle = '#ffd23c'; c.fill(); c.stroke(); ell(c, 0, 0, .55, .09, '#2f2c8a', INK, .016);
    star(c, -.08, -.3, .05, '#ffe27a'); star(c, .1, -.45, .035, '#ffe27a'); sparkle(c, .2 + Math.sin(t * 3) * .03, -.6, .04, '#fff'); c.restore();
  }},
@@ -215,12 +217,12 @@ const FILTERS = [
  { id:'topeng-pahlawan', name:'Topeng pahlawan', ico:'🦸', draw(c, a){
    c.beginPath(); c.moveTo(-.5, a.L.y - .08); c.quadraticCurveTo(-.32, a.L.y - .22, 0, a.L.y - .1); c.quadraticCurveTo(.32, a.L.y - .22, .5, a.L.y - .08); c.lineTo(.56, a.L.y + .04); c.quadraticCurveTo(.36, a.L.y + .2, .1, a.L.y + .16); c.lineTo(0, a.L.y + .1); c.lineTo(-.1, a.L.y + .16); c.quadraticCurveTo(-.36, a.L.y + .2, -.56, a.L.y + .04); c.closePath();
    [a.L, a.R].forEach(e => { c.moveTo(e.x - .14, e.y + .01); c.quadraticCurveTo(e.x, e.y - .1, e.x + .14, e.y + .01); c.quadraticCurveTo(e.x, e.y + .09, e.x - .14, e.y + .01); });
-   c.fillStyle = '#1c3d9c'; c.fill('evenodd'); c.lineWidth = .016; c.strokeStyle = INK; c.stroke();
+   c.fillStyle = '#1c3d9c'; c.fill('evenodd'); c.lineWidth = .016; c.strokeStyle = SOFT; c.stroke();
    line(c, [[-.4, a.L.y - .1], [-.14, a.L.y - .14]], 'rgba(255,255,255,.35)', .012);
  }},
  { id:'topi-koki', name:'Topi koki', ico:'👨‍🍳', draw(c, a){
    const y = a.F.y + .1; [[-.2, -.22, .17], [0, -.3, .2], [.2, -.22, .17], [-.1, -.4, .14], [.12, -.4, .14]].forEach(p => ell(c, p[0], y + p[1], p[2], p[2], '#fff', INK, .014));
-   rrect(c, -.3, y - .15, .6, .2, .03); c.fillStyle = '#fff'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.stroke(); line(c, [[-.3, y - .02], [.3, y - .02]], '#d8d4e8', .01);
+   rrect(c, -.3, y - .15, .6, .2, .03); c.fillStyle = '#fff'; c.fill(); c.lineWidth = .016; c.strokeStyle = SOFT; c.stroke(); line(c, [[-.3, y - .02], [.3, y - .02]], '#d8d4e8', .01);
  }},
  { id:'panda', name:'Panda', ico:'🐼', draw(c, a){
    [-1, 1].forEach(s => { ell(c, s * .36, a.F.y + .1, .13, .13, '#1d1a2f'); ell(c, s * .23, a.L.y + .0, .12, .16, '#1d1a2f', null, 0, s * -.35); });
@@ -234,8 +236,8 @@ const FILTERS = [
    sparkle(c, .16 + Math.sin(t * 3) * .04, a.F.y - .3, .05, '#fff');
  }},
  { id:'kacamata-3d', name:'Kacamata 3D', ico:'🥽', draw(c, a){
-   rrect(c, a.L.x - .5 + .26, a.L.y - .15, a.R.x - a.L.x + .74, .3, .03); c.fillStyle = '#f2efe6'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.stroke();
-   [[a.L, 'rgba(255,60,60,.8)'], [a.R, 'rgba(40,200,255,.8)']].forEach(p => { rrect(c, p[0].x - .15, p[0].y - .09, .3, .18, .03); c.fillStyle = p[1]; c.fill(); c.lineWidth = .012; c.strokeStyle = INK; c.stroke(); });
+   rrect(c, a.L.x - .5 + .26, a.L.y - .15, a.R.x - a.L.x + .74, .3, .03); c.fillStyle = '#f2efe6'; c.fill(); c.lineWidth = .016; c.strokeStyle = SOFT; c.stroke();
+   [[a.L, 'rgba(255,60,60,.8)'], [a.R, 'rgba(40,200,255,.8)']].forEach(p => { rrect(c, p[0].x - .15, p[0].y - .09, .3, .18, .03); c.fillStyle = p[1]; c.fill(); c.lineWidth = .012; c.strokeStyle = SOFT; c.stroke(); });
  }},
  { id:'jenggot', name:'Jenggot putih', ico:'🧔', draw(c, a){
    const m = a.M.y, ch = a.C.y;
@@ -269,13 +271,29 @@ function geometry(lm, W, H, map){
   const loc = p => { const dx = p.x - E.x, dy = p.y - E.y; return { x: (dx * cs - dy * sn) / u, y: (dx * sn + dy * cs) / u }; };
   const up = P(IX.lipU), lo = P(IX.lipD), mo = Math.min(1, Math.max(0, (Math.hypot(up.x - lo.x, up.y - lo.y) / u - .02) / .16));
   const mouth = loc({ x: (P(IX.mL).x + P(IX.mR).x) / 2, y: (up.y + lo.y) / 2 });
-  return { E, roll, u, a: { L: loc(e1), R: loc(e2), N: loc(P(IX.nose)), M: mouth, F: loc(P(IX.fore)), C: loc(P(IX.chin)), CL: loc(cl), CR: loc(cr), mo } };
+  const N = loc(P(IX.nose)), Cc = loc(P(IX.chin));
+  const yaw = Math.asin(Math.max(-.95, Math.min(.95, N.x / .3))) * .95, pitch = Math.max(-.6, Math.min(.6, (.317 - N.y / (Cc.y || .63)) * 3));
+  return { E, roll, u, a: { L: loc(e1), R: loc(e2), N, M: mouth, F: loc(P(IX.fore)), C: Cc, CL: loc(cl), CR: loc(cr), mo, yaw, pitch } };
 }
+const layer = document.createElement('canvas'), lc = layer.getContext('2d');
+const DEPTH = { Kacamata: .28, Wajah: .26, Topi: .06, Hewan: .06, Efek: .14 };
 function paintFilter(ctx, f, geo, t){
   if (!f || !f.draw) return;
-  ctx.save(); ctx.translate(geo.E.x, geo.E.y); ctx.rotate(geo.roll); ctx.scale(geo.u, geo.u);
-  try { f.draw(ctx, geo.a, t); } catch (e) {}
-  ctx.restore();
+  const u = geo.u, L = Math.max(64, Math.min(1400, Math.round(u * 3.6)));
+  if (layer.width !== L) { layer.width = layer.height = L; } else lc.clearRect(0, 0, L, L);
+  const a = geo.a, yaw = a.yaw || 0, pit = a.pitch || 0, z = f.z != null ? f.z : (DEPTH[f.cat] || .14);
+  lc.save(); lc.translate(L / 2, L / 2); lc.rotate(geo.roll); lc.scale(u, u);
+  // gerak sekunder: topi, telinga dan hiasan kepala ikut bergoyang
+  if (geo.sway && (f.cat === 'Topi' || f.cat === 'Hewan')) { lc.translate(0, a.F.y + .1); lc.rotate(geo.sway * .6); lc.translate(0, -(a.F.y + .1) + (geo.bounce || 0) * .5); }
+  // putaran kepala (kiri-kanan dan angguk) dibuat dengan perspektif sederhana
+  lc.transform(Math.cos(yaw), 0, 0, Math.cos(pit * .8), Math.sin(yaw) * z, -Math.sin(pit) * z * .6);
+  try { f.draw(lc, a, t); } catch (e) {}
+  lc.restore();
+  // pencahayaan lembut dari kiri-atas agar tidak terlihat datar
+  lc.save(); lc.globalCompositeOperation = 'source-atop'; const g = lc.createLinearGradient(L * .2, L * .1, L * .8, L * .9);
+  g.addColorStop(0, 'rgba(255,255,255,.17)'); g.addColorStop(.45, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(18,8,40,.2)'); lc.fillStyle = g; lc.fillRect(0, 0, L, L); lc.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(20,10,40,.38)'; ctx.shadowBlur = Math.max(2, u * .05); ctx.shadowOffsetY = u * .02;
+  ctx.drawImage(layer, geo.E.x - L / 2, geo.E.y - L / 2); ctx.restore();
 }
 FS.paintFaceFilter = paintFilter;
 
@@ -407,12 +425,22 @@ function fit(srcW, srcH, W, H, mirror){
   const map = (nx, ny) => { let x = dx + nx * dw; const y = dy + ny * dh; if (mirror) x = W - x; return [x, y]; };
   return { dx, dy, dw, dh, map };
 }
-function manualGeo(W, H){ const p = X.pose; return { E: { x: p.cx * W, y: p.cy * H }, roll: p.roll, u: p.u * W, a: Object.assign({}, FS._fx.DEMO, { mo: 0 }) }; }
+function manualGeo(W, H){ const p = X.pose; const tt = performance.now() / 1000; return { E: { x: p.cx * W, y: p.cy * H }, roll: p.roll, u: p.u * W, a: Object.assign({}, FS._fx.DEMO, { mo: 0 }), sway: Math.sin(tt * 1.7) * .035, bounce: Math.sin(tt * 2.3) * .012 }; }
 function smoothGeo(i, g){
-  const p = X.sm[i]; if (!p) { X.sm[i] = g; return g; }
-  const k = .55; g.E = { x: lerp(p.E.x, g.E.x, k), y: lerp(p.E.y, g.E.y, k) }; g.u = lerp(p.u, g.u, k);
-  let d = g.roll - p.roll; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; g.roll = p.roll + d * k; g.a.mo = lerp(p.a.mo, g.a.mo, .5);
-  X.sm[i] = g; return g;
+  const now = performance.now(), p = X.sm[i];
+  if (!p) { g.sway = 0; g.bounce = 0; g.sv = 0; g.bv = 0; g.vx = 0; g.vy = 0; g.t0 = now; X.sm[i] = g; return g; }
+  const dt = Math.min(.1, Math.max(.004, (now - p.t0) / 1000)), u = p.u;
+  const al = (sp) => { const fc = 1.6 + 30 * sp, tau = 1 / (TAU * fc); return 1 / (1 + tau / dt); };
+  const dx = (g.E.x - p.E.x) / u, dy = (g.E.y - p.E.y) / u, sp = Math.hypot(dx, dy) / dt, k = al(sp);
+  const E = { x: lerp(p.E.x, g.E.x, k), y: lerp(p.E.y, g.E.y, k) };
+  let d = g.roll - p.roll; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+  const roll = p.roll + d * al(Math.abs(d) / dt * .6), uu = lerp(p.u, g.u, al(Math.abs(g.u - p.u) / p.u / dt));
+  const vx = (E.x - p.E.x) / u / dt, vy = (E.y - p.E.y) / u / dt, ax = (vx - p.vx) / dt, ay = (vy - p.vy) / dt;
+  let sv = p.sv + (-70 * p.sway - 6.5 * p.sv - ax * .012 - (roll - p.roll) / dt * .25) * dt, sway = Math.max(-.6, Math.min(.6, p.sway + sv * dt));
+  let bv = p.bv + (-90 * p.bounce - 7 * p.bv - ay * .01) * dt, bounce = Math.max(-.3, Math.min(.3, p.bounce + bv * dt));
+  const a = g.a, q = p.a; ['yaw', 'pitch'].forEach(kx => { a[kx] = lerp(q[kx] || 0, a[kx] || 0, .35); }); a.mo = lerp(q.mo, a.mo, .5);
+  ['L', 'R', 'N', 'M', 'F', 'C', 'CL', 'CR'].forEach(n => { a[n] = { x: lerp(q[n].x, a[n].x, .3), y: lerp(q[n].y, a[n].y, .3) }; });
+  const out = { E, roll, u: uu, a, sway, bounce, sv, bv, vx, vy, t0: now }; X.sm[i] = out; return out;
 }
 function paintFrame(src, sw, sh, mirror, t, faces, W, H, live){
   const f = fit(sw, sh, W, H, mirror);
