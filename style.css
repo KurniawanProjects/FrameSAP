@@ -336,3 +336,15 @@ input[type=color]{width:42px;height:34px;border:2px solid var(--line);border-rad
 .fxb .fxth{width:68px;height:68px;border-radius:12px;background:var(--bg2)}
 .fxb span{font-size:11px;font-weight:700;line-height:1.15;text-align:center}
 @media (max-width:700px){.fx-stage{aspect-ratio:3/4}}
+
+.fx-stage canvas#fxOv{pointer-events:none}
+.fx-stage{touch-action:none}
+.chip.ok{background:#1f8a4c}
+.fx-cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 0}
+.fxcat{flex:0 0 auto;font:inherit;font-weight:700;font-size:13px;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+.fxcat.on{background:var(--ink);color:var(--bg)}
+.fx-manual{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;font-size:13px;font-weight:600}
+.fx-manual label{display:grid;gap:4px}.fx-manual .fx-chk{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.fx-manual small{grid-column:1/-1;opacity:.7;font-weight:500}
+.fx-manual input[type=range]{width:100%}
+.fx-strip{padding-top:10px}

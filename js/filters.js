@@ -177,7 +177,84 @@ const FILTERS = [
      ell(c, x, y, r, r, 'rgba(255,255,255,.92)'); }
    [[-.5, -.05], [.52, .02], [-.38, .45], [.4, .5], [0, a.F.y - .12], [.3, a.F.y + .02], [-.32, a.F.y + .02]].forEach((p, i) => sparkle(c, p[0], p[1], .02 + Math.abs(Math.sin(t * 3.4 + i * 1.7)) * .05, i % 2 ? '#fff6b0' : '#cfeaff'));
  }},
+
+ { id:'kacamata-nerd', name:'Kacamata nerd', ico:'🤓', draw(c, a){
+   [a.L, a.R].forEach(e => { rrect(c, e.x - .2, e.y - .125, .4, .25, .05); c.fillStyle = 'rgba(255,255,255,.12)'; c.fill(); c.lineWidth = .038; c.strokeStyle = '#17141f'; c.stroke(); line(c, [[e.x - .12, e.y - .05], [e.x - .03, e.y - .07]], 'rgba(255,255,255,.6)', .014); });
+   line(c, [[a.L.x + .2, a.L.y - .04], [a.R.x - .2, a.R.y - .04]], '#17141f', .04); rrect(c, -.04, a.L.y - .08, .08, .05, .01); c.fillStyle = '#f3efe0'; c.fill();
+   line(c, [[a.L.x - .2, a.L.y - .03], [a.L.x - .33, a.L.y]], '#17141f', .03); line(c, [[a.R.x + .2, a.R.y - .03], [a.R.x + .33, a.R.y]], '#17141f', .03);
+ }},
+ { id:'baret', name:'Baret seniman', ico:'🎨', draw(c, a){
+   c.save(); c.translate(-.06, a.F.y + .06); c.rotate(-.14); ell(c, 0, -.08, .43, .17, '#c8283c', INK, .016); ell(c, -.12, -.12, .2, .05, 'rgba(255,255,255,.22)', null, 0, -.2); ell(c, .1, -.26, .03, .03, '#8e1626', INK, .008); rrect(c, -.37, -.03, .74, .06, .03); c.fillStyle = '#8e1626'; c.fill(); c.restore();
+ }},
+ { id:'headphone', name:'Headphone', ico:'🎧', draw(c, a, t){
+   c.beginPath(); c.arc(0, a.F.y + .58, .62, Math.PI * 1.02, Math.PI * 1.98); c.strokeStyle = INK; c.lineWidth = .075; c.lineCap = 'round'; c.stroke(); c.strokeStyle = '#ff5d8f'; c.lineWidth = .045; c.stroke();
+   [-1, 1].forEach(s => { rrect(c, s * .6 - .09, a.L.y - .14, .18, .34, .08); c.fillStyle = '#ff5d8f'; c.fill(); c.lineWidth = .02; c.strokeStyle = INK; c.stroke(); ell(c, s * .6, a.L.y + .03, .045, .1, '#fff', null, 0); });
+   const p = Math.abs(Math.sin(t * 5)); [0, 1, 2].forEach(i => { c.globalAlpha = Math.max(0, p - i * .25); c.beginPath(); c.arc(.62, a.L.y - .24 - i * .02, .06 + i * .05, Math.PI * 1.1, Math.PI * 1.9); c.strokeStyle = '#fff'; c.lineWidth = .014; c.stroke(); }); c.globalAlpha = 1;
+ }},
+ { id:'bunga-telinga', name:'Bunga di telinga', ico:'🌺', draw(c, a, t){
+   const x = -.47, y = a.F.y + .36, sw = Math.sin(t * 2) * .01;
+   ell(c, x - .09, y + .1, .08, .035, '#58b368', INK, .006, .8); ell(c, x + .08, y + .1, .08, .035, '#58b368', INK, .006, -.2);
+   flower(c, x + sw, y, .15, '#ff6f9a', '#ffd23c', 6, .3); flower(c, x + .17, y + .14, .08, '#fff', '#ffb830', 5, .6); flower(c, x - .13, y + .16, .06, '#c8a8ff', '#ffd23c', 5);
+ }},
+ { id:'penyihir', name:'Topi penyihir', ico:'🧙', draw(c, a, t){
+   const y = a.F.y + .08; c.save(); c.translate(0, y); c.beginPath(); c.moveTo(-.34, 0); c.bezierCurveTo(-.3, -.3, -.12, -.5, .12, -.82); c.bezierCurveTo(.3, -.7, .24, -.55, .34, 0); c.closePath(); c.fillStyle = '#3d3aa8'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+   rrect(c, -.33, -.1, .66, .08, .02); c.fillStyle = '#ffd23c'; c.fill(); c.stroke(); ell(c, 0, 0, .55, .09, '#2f2c8a', INK, .016);
+   star(c, -.08, -.3, .05, '#ffe27a'); star(c, .1, -.45, .035, '#ffe27a'); sparkle(c, .2 + Math.sin(t * 3) * .03, -.6, .04, '#fff'); c.restore();
+ }},
+ { id:'beruang', name:'Beruang', ico:'🐻', draw(c, a){
+   [-1, 1].forEach(s => { ell(c, s * .37, a.F.y + .1, .13, .13, '#8a5a35', INK, .014); ell(c, s * .37, a.F.y + .11, .07, .07, '#e8b98a'); });
+   ell(c, 0, a.N.y + .07, .13, .095, '#e8b98a', INK, .01); ell(c, 0, a.N.y + .02, .05, .036, '#2b1d17'); line(c, [[0, a.N.y + .05], [0, a.N.y + .1]], '#2b1d17', .008);
+ }},
+ { id:'topeng-pesta', name:'Topeng pesta', ico:'🎭', draw(c, a, t){
+   c.beginPath(); c.moveTo(-.5, a.L.y - .05); c.quadraticCurveTo(-.3, a.L.y - .24, 0, a.L.y - .12); c.quadraticCurveTo(.3, a.L.y - .24, .5, a.L.y - .05); c.quadraticCurveTo(.46, a.L.y + .2, .24, a.L.y + .2); c.quadraticCurveTo(.1, a.L.y + .2, 0, a.L.y + .08); c.quadraticCurveTo(-.1, a.L.y + .2, -.24, a.L.y + .2); c.quadraticCurveTo(-.46, a.L.y + .2, -.5, a.L.y - .05); c.closePath();
+   [a.L, a.R].forEach(e => { c.moveTo(e.x + .13, e.y); c.ellipse(e.x, e.y, .13, .075, e.x < 0 ? .25 : -.25, 0, TAU); });
+   const g = c.createLinearGradient(-.5, 0, .5, 0); g.addColorStop(0, '#7a3cff'); g.addColorStop(.5, '#ff4fa8'); g.addColorStop(1, '#7a3cff'); c.fillStyle = g; c.fill('evenodd'); c.lineWidth = .018; c.strokeStyle = '#ffd23c'; c.stroke();
+   [[-.4, a.L.y - .08], [.4, a.L.y - .08], [0, a.L.y - .1]].forEach(p => ell(c, p[0], p[1], .02, .02, '#ffd23c'));
+   [-1, 0, 1].forEach(i => { c.save(); c.translate(.5, a.L.y - .05); c.rotate(-.9 - i * .4 + Math.sin(t * 2 + i) * .05); ell(c, .2, 0, .22, .045, ['#ff5d8f', '#ffd23c', '#7ad7ff'][i + 1], INK, .006); c.restore(); });
+ }},
+ { id:'topeng-pahlawan', name:'Topeng pahlawan', ico:'🦸', draw(c, a){
+   c.beginPath(); c.moveTo(-.5, a.L.y - .08); c.quadraticCurveTo(-.32, a.L.y - .22, 0, a.L.y - .1); c.quadraticCurveTo(.32, a.L.y - .22, .5, a.L.y - .08); c.lineTo(.56, a.L.y + .04); c.quadraticCurveTo(.36, a.L.y + .2, .1, a.L.y + .16); c.lineTo(0, a.L.y + .1); c.lineTo(-.1, a.L.y + .16); c.quadraticCurveTo(-.36, a.L.y + .2, -.56, a.L.y + .04); c.closePath();
+   [a.L, a.R].forEach(e => { c.moveTo(e.x - .14, e.y + .01); c.quadraticCurveTo(e.x, e.y - .1, e.x + .14, e.y + .01); c.quadraticCurveTo(e.x, e.y + .09, e.x - .14, e.y + .01); });
+   c.fillStyle = '#1c3d9c'; c.fill('evenodd'); c.lineWidth = .016; c.strokeStyle = INK; c.stroke();
+   line(c, [[-.4, a.L.y - .1], [-.14, a.L.y - .14]], 'rgba(255,255,255,.35)', .012);
+ }},
+ { id:'topi-koki', name:'Topi koki', ico:'👨‍🍳', draw(c, a){
+   const y = a.F.y + .1; [[-.2, -.22, .17], [0, -.3, .2], [.2, -.22, .17], [-.1, -.4, .14], [.12, -.4, .14]].forEach(p => ell(c, p[0], y + p[1], p[2], p[2], '#fff', INK, .014));
+   rrect(c, -.3, y - .15, .6, .2, .03); c.fillStyle = '#fff'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.stroke(); line(c, [[-.3, y - .02], [.3, y - .02]], '#d8d4e8', .01);
+ }},
+ { id:'panda', name:'Panda', ico:'🐼', draw(c, a){
+   [-1, 1].forEach(s => { ell(c, s * .36, a.F.y + .1, .13, .13, '#1d1a2f'); ell(c, s * .23, a.L.y + .0, .12, .16, '#1d1a2f', null, 0, s * -.35); });
+   [a.L, a.R].forEach(e => ell(c, e.x - .02, e.y - .02, .03, .03, 'rgba(255,255,255,.9)'));
+   ell(c, 0, a.N.y + .01, .06, .042, '#1d1a2f'); ell(c, -.02, a.N.y - .005, .015, .01, 'rgba(255,255,255,.6)');
+ }},
+ { id:'unicorn', name:'Unicorn', ico:'🦄', draw(c, a, t){
+   [-1, 1].forEach(s => { poly(c, [[s * .3, a.F.y + .16], [s * .34, a.F.y - .12], [s * .12, a.F.y + .04]], '#fff', INK, .012); poly(c, [[s * .28, a.F.y + .1], [s * .31, a.F.y - .04], [s * .17, a.F.y + .04]], '#ffb6d6'); });
+   c.save(); c.translate(0, a.F.y + .12); poly(c, [[-.09, 0], [.09, 0], [0, -.58]], '#fff3b0', INK, .014); c.clip(); [-.12, -.26, -.4].forEach((y, i) => line(c, [[-.12, y + .08], [.12, y - .02]], i % 2 ? '#ff7fb8' : '#8be0ff', .035)); c.restore();
+   [[-.42, a.F.y + .28, '#ff9ec8'], [-.3, a.F.y + .34, '#c8a8ff'], [-.5, a.F.y + .38, '#8be0ff']].forEach((p, i) => flower(c, p[0], p[1], .07, p[2], '#ffe56b', 5, i));
+   sparkle(c, .16 + Math.sin(t * 3) * .04, a.F.y - .3, .05, '#fff');
+ }},
+ { id:'kacamata-3d', name:'Kacamata 3D', ico:'🥽', draw(c, a){
+   rrect(c, a.L.x - .5 + .26, a.L.y - .15, a.R.x - a.L.x + .74, .3, .03); c.fillStyle = '#f2efe6'; c.fill(); c.lineWidth = .016; c.strokeStyle = INK; c.stroke();
+   [[a.L, 'rgba(255,60,60,.8)'], [a.R, 'rgba(40,200,255,.8)']].forEach(p => { rrect(c, p[0].x - .15, p[0].y - .09, .3, .18, .03); c.fillStyle = p[1]; c.fill(); c.lineWidth = .012; c.strokeStyle = INK; c.stroke(); });
+ }},
+ { id:'jenggot', name:'Jenggot putih', ico:'🧔', draw(c, a){
+   const m = a.M.y, ch = a.C.y;
+   c.beginPath(); c.moveTo(-.47, .2); c.bezierCurveTo(-.52, ch - .1, -.3, ch + .38, 0, ch + .4); c.bezierCurveTo(.3, ch + .38, .52, ch - .1, .47, .2); c.bezierCurveTo(.4, m - .06, .22, m - .02, .15, m + .0); c.quadraticCurveTo(.1, m + .1, 0, m + .1); c.quadraticCurveTo(-.1, m + .1, -.15, m + .0); c.bezierCurveTo(-.22, m - .02, -.4, m - .06, -.47, .2); c.closePath();
+   c.fillStyle = '#f6f4fa'; c.fill(); c.lineWidth = .014; c.strokeStyle = '#a9a4bd'; c.lineJoin = 'round'; c.stroke();
+   [-.24, -.08, .08, .24].forEach((x, i) => line(c, [[x, m + .16], [x + (i % 2 ? .02 : -.02), ch + .22]], '#dcd8ea', .01));
+   [-1, 1].forEach(s => { c.beginPath(); c.moveTo(0, lerp(a.N.y, m, .5)); c.bezierCurveTo(s * .1, lerp(a.N.y, m, .5) - .06, s * .22, lerp(a.N.y, m, .5) - .02, s * .26, lerp(a.N.y, m, .5) - .09); c.bezierCurveTo(s * .3, lerp(a.N.y, m, .5) + .02, s * .2, lerp(a.N.y, m, .5) + .1, s * .08, lerp(a.N.y, m, .5) + .07); c.closePath(); c.fillStyle = '#f6f4fa'; c.fill(); c.stroke(); });
+ }},
+ { id:'mata-bintang', name:'Mata bintang', ico:'🤩', draw(c, a, t){
+   [a.L, a.R].forEach((e, i) => { const p = 1 + Math.sin(t * 6 + i) * .08; star(c, e.x, e.y, .17 * p, '#ffd23c', '#c68c00', .012, Math.sin(t * 2) * .2); star(c, e.x, e.y, .07, '#fff6c0'); sparkle(c, e.x + .15, e.y - .16, .04 + Math.abs(Math.sin(t * 4 + i * 2)) * .03, '#fff'); });
+ }},
+ { id:'kupu-kupu', name:'Kupu-kupu', ico:'🦋', draw(c, a, t){
+   for (let i = 0; i < 6; i++) { const an = t * .7 + i * TAU / 6, x = Math.cos(an) * (.62 + .08 * Math.sin(i + t)), y = a.F.y + .25 + Math.sin(an) * .5 * .85 - (i % 2) * .1, fl = Math.abs(Math.sin(t * 9 + i)) * .8 + .2, cols = [['#ff6fb0', '#ffd0e6'], ['#5cc8ff', '#d0f0ff'], ['#ffb830', '#fff0c0']][i % 3], s = .1 + (i % 3) * .02;
+     c.save(); c.translate(x, y); c.rotate(Math.cos(an) * .4); [-1, 1].forEach(sd => { c.save(); c.scale(sd * fl, 1); ell(c, s * .55, -s * .3, s * .6, s * .45, cols[0], INK, .006, -.4); ell(c, s * .45, s * .35, s * .42, s * .34, cols[1], INK, .006, .4); c.restore(); }); ell(c, 0, 0, s * .1, s * .55, INK); c.restore(); }
+ }},
 ];
+const CATS = { K:'Kacamata', H:'Hewan', T:'Topi', W:'Wajah', E:'Efek' };
+const CATMAP = 'kacamata-bulat:K kacamata-hitam:K kacamata-hati:K mata-kartun:K visor-neon:K kacamata-nerd:K kacamata-3d:K telinga-kucing:H telinga-anjing:H kuping-kelinci:H rudolph:H beruang:H panda:H unicorn:H mahkota-bunga:T mahkota-emas:T topi-pesta:T bando-bintang:T tanduk-setan:T topi-koboi:T topi-santa:T baret:T headphone:T bunga-telinga:T penyihir:T topi-koki:T kumis:W blush:W badut:W bajak-laut:W bintang-pipi:W topeng-pesta:W topeng-pahlawan:W jenggot:W mata-bintang:W halo:E pelangi:E cinta:E salju-kilau:E kupu-kupu:E'.split(' ').reduce((o, p) => { const [k, v] = p.split(':'); o[k] = CATS[v]; return o; }, {});
+FILTERS.forEach(f => { f.cat = CATMAP[f.id] || 'Efek'; });
 FS.FACE_FILTERS = FILTERS;
 
 /* ============ geometri wajah dari 478 titik MediaPipe ============ */
@@ -216,118 +293,184 @@ FS.drawDemoFace = (cv, f, t = .8) => {
 
 /* ============ halaman ============ */
 const MP_VER = '0.10.14';
-const MP_JS = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/vision_bundle.mjs`;
-const MP_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/wasm`;
+const MP_BASES = [`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`, `https://unpkg.com/@mediapipe/tasks-vision@${MP_VER}`];
 const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
-const X = { filter: 0, facing: 'user', timer: 0, stream: null, lm: null, lmState: 'idle', lmMode: 'VIDEO', raf: 0, lastT: -1, faces: [], mode: 'live', still: null, busy: false, result: null };
-let cv, ctx, video;
+const X = { filter: 0, cat: 'Semua', facing: 'user', timer: 0, stream: null, lm: null, lmState: 'idle', lmMode: 'VIDEO', delegate: 'GPU', fails: 0,
+  raf: 0, lastT: -1, faces: [], sm: [], mode: 'live', still: null, stillFaces: null, busy: false, has: false, err: '',
+  pose: { cx: .5, cy: .4, u: .44, roll: 0 }, auto: true, autoT: 0, ptr: new Map(), pinch: 0 };
+let cv, ctx, ov, octx, video;
+const sc = document.createElement('canvas'), sctx = sc.getContext('2d', { willReadFrequently: true });
+const usingMP = () => X.lm && X.lmState === 'ready';
 
 FS.initFilters = () => {
-  cv = $('#fxCv'); ctx = cv.getContext('2d'); video = $('#fxVideo');
-  const strip = $('#fxStrip');
-  const all = [{ id:'none', name:'Tanpa filter', ico:'🚫' }, ...FILTERS];
-  all.forEach((f, i) => {
-    const b = document.createElement('button'); b.className = 'fxb' + (i === 0 ? ' on' : ''); b.dataset.i = i; b.type = 'button';
-    const th = document.createElement('canvas'); th.width = th.height = 96; th.className = 'fxth';
-    if (i === 0) { const c = th.getContext('2d'); c.font = '44px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🚫', 48, 50); } else FS.drawDemoFace(th, f);
-    const s = document.createElement('span'); s.textContent = f.name;
-    b.append(th, s); b.onclick = () => selectFilter(i); strip.appendChild(b);
-  });
-  $('#fxCount').textContent = FILTERS.length;
+  cv = $('#fxCv'); ctx = cv.getContext('2d'); ov = $('#fxOv'); octx = ov.getContext('2d'); video = $('#fxVideo');
+  const cats = $('#fxCats'); ['Semua', ...Object.values(CATS)].forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fxcat' + (n === 'Semua' ? ' on' : ''); b.textContent = n; b.onclick = () => { X.cat = n; $$('#fxCats .fxcat').forEach(x => x.classList.toggle('on', x === b)); buildStrip(); }; cats.appendChild(b); });
+  buildStrip(); $('#fxCount').textContent = FILTERS.length;
   $('#fxFlip').onclick = () => { X.facing = X.facing === 'user' ? 'environment' : 'user'; startCam(); };
   $('#fxTimer').onclick = () => { X.timer = X.timer ? 0 : 3; $('#fxTimer').textContent = X.timer ? '⏱️ Timer 3d' : '⏱️ Timer mati'; };
   $('#fxShot').onclick = () => shoot();
   $('#fxNative').onclick = () => $('#fxNativeIn').click();
   $('#fxUpload').onclick = () => $('#fxUploadIn').click();
   ['fxNativeIn', 'fxUploadIn'].forEach(id => { $('#' + id).onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) loadStill(f); }; });
-  $('#fxAgain').onclick = () => { X.result = null; X.still = null; X.mode = 'live'; setHint(''); showBar(false); startCam(); };
-  $('#fxSave').onclick = async () => { if (X.result) FS.saveFile(X.result, `FrameSAP-filter-${Date.now()}.png`); };
+  $('#fxAgain').onclick = () => { X.has = false; X.still = null; X.stillFaces = null; X.mode = 'live'; setHint(''); showBar(false); startCam(); };
+  const blobNow = () => FS.toBlob(cv);
+  $('#fxSave').onclick = async () => { if (X.has) FS.saveFile(await blobNow(), `FrameSAP-filter-${Date.now()}.png`); };
   $('#fxShare').onclick = async () => {
-    try { if (!X.result) return; const file = new File([X.result], 'FrameSAP-filter.png', { type: 'image/png' });
+    try { if (!X.has) return; const file = new File([await blobNow()], 'FrameSAP-filter.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: 'FrameSAP.id' }); else FS.toast('Fitur bagikan belum didukung di sini. Pakai Download ya');
     } catch (e) { if (e && e.name !== 'AbortError') FS.toast('Tidak bisa membagikan, coba Download'); }
   };
   if (navigator.share && navigator.canShare) $('#fxShare').hidden = false;
+  $('#fxRetry').onclick = () => { X.lmState = 'idle'; X.lm = null; ensureLandmarker(); };
+  $('#fxAuto').onchange = e => { X.auto = e.target.checked; };
+  $('#fxSize').oninput = e => { X.pose.u = +e.target.value / 100; X.auto = false; $('#fxAuto').checked = false; redraw(); };
+  $('#fxRot').oninput = e => { X.pose.roll = (+e.target.value) * Math.PI / 180; redraw(); };
+  bindPointer();
   FS.pages.filter = { enter, leave };
 };
 
+function buildStrip(){
+  const strip = $('#fxStrip'); strip.innerHTML = '';
+  const mk = (i, f) => {
+    const b = document.createElement('button'); b.className = 'fxb' + (i === X.filter ? ' on' : ''); b.dataset.i = i; b.type = 'button';
+    const th = document.createElement('canvas'); th.width = th.height = 96; th.className = 'fxth';
+    if (i === 0) { const c = th.getContext('2d'); c.font = '44px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🚫', 48, 50); } else FS.drawDemoFace(th, f);
+    const s = document.createElement('span'); s.textContent = f.name; b.append(th, s); b.onclick = () => selectFilter(i); strip.appendChild(b);
+  };
+  mk(0, { name: 'Tanpa filter' });
+  FILTERS.forEach((f, i) => { if (X.cat === 'Semua' || f.cat === X.cat) mk(i + 1, f); });
+}
 function selectFilter(i){
   X.filter = i; $$('#fxStrip .fxb').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   const f = i ? FILTERS[i - 1] : null; $('#fxName').textContent = f ? `${f.ico} ${f.name}` : 'Tanpa filter';
-  const b = $(`#fxStrip .fxb[data-i="${i}"]`); if (b && b.scrollIntoView) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' });
-  if (X.mode === 'still') renderStill();
+  redraw();
 }
+function redraw(){ if (X.mode === 'still' && X.still) drawStill(); }
 
 function enter(){
-  $('#fxName').textContent = X.filter ? `${FILTERS[X.filter - 1].ico} ${FILTERS[X.filter - 1].name}` : 'Tanpa filter';
-  ensureLandmarker();
-  if (X.mode === 'live' && !X.result) startCam(); else if (X.mode === 'still') renderStill();
+  const f = X.filter ? FILTERS[X.filter - 1] : null; $('#fxName').textContent = f ? `${f.ico} ${f.name}` : 'Tanpa filter';
+  ensureLandmarker(); syncPanel();
+  if (X.mode === 'live') startCam(); else drawStill();
 }
-function leave(){ stopCam(); cancelAnimationFrame(X.raf); }
+function leave(){ stopCam(); }
 
-function setNotice(msg){ const n = $('#fxNotice'); n.textContent = msg || ''; n.hidden = !msg; }
+function setNotice(msg, retry){ const n = $('#fxNotice'); $('#fxNoticeTxt').textContent = msg || ''; $('#fxRetry').hidden = !retry; n.hidden = !msg; }
 function setHint(msg){ const h = $('#fxHint'); h.textContent = msg || ''; h.hidden = !msg; }
+function syncPanel(){
+  const mp = usingMP(); $('#fxManual').hidden = mp || !X.filter;
+  const st = $('#fxStatus'); st.textContent = mp ? '🎯 Pelacak wajah aktif' : (X.lmState === 'loading' ? '⏳ Memuat pelacak wajah…' : '✋ Mode manual'); st.className = 'chip ' + (mp ? 'ok' : '');
+}
+const timeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what + ' terlalu lama')), ms))]);
 
 async function ensureLandmarker(){
   if (X.lm || X.lmState === 'loading') return;
-  X.lmState = 'loading'; setHint('Memuat pelacak wajah…');
-  try {
-    const mod = await import(MP_JS), fs = await mod.FilesetResolver.forVisionTasks(MP_WASM);
-    const mk = delegate => mod.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODEL, delegate }, runningMode: 'VIDEO', numFaces: 4 });
-    try { X.lm = await mk('GPU'); } catch (e) { X.lm = await mk('CPU'); }
-    X.lmMode = 'VIDEO'; X.lmState = 'ready'; setHint('');
-    if (X.mode === 'still') renderStill();
-  } catch (e) {
-    X.lmState = 'fail'; setHint('');
-    setNotice('Pelacak wajah belum bisa dimuat. Pastikan internet aktif dan situs dibuka lewat HTTPS, lalu muat ulang halaman. Kamera tetap jalan tanpa filter.');
+  X.lmState = 'loading'; X.err = ''; setNotice(''); syncPanel();
+  let lastErr = '';
+  for (const base of MP_BASES) {
+    try {
+      const mod = await timeout(import(`${base}/vision_bundle.mjs`), 20000, 'Memuat pustaka');
+      const fs = await timeout(mod.FilesetResolver.forVisionTasks(`${base}/wasm`), 20000, 'Memuat mesin');
+      const mk = delegate => mod.FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODEL, delegate }, runningMode: 'VIDEO', numFaces: 4 });
+      try { X.lm = await timeout(mk(X.delegate), 30000, 'Memuat model'); } catch (e) { X.delegate = 'CPU'; X.lm = await timeout(mk('CPU'), 30000, 'Memuat model'); }
+      X.mod = mod; X.fs = fs; X.mk = mk; X.lmMode = 'VIDEO'; X.lmState = 'ready'; X.fails = 0; syncPanel(); setNotice('');
+      if (X.mode === 'still' && X.still) await detectStill();
+      return;
+    } catch (e) { lastErr = (e && e.message) || String(e); }
   }
+  X.lm = null; X.lmState = 'fail'; X.err = lastErr; syncPanel();
+  setNotice(`Pelacak wajah otomatis belum bisa dimuat (${lastErr}). Filter tetap bisa dipakai: geser dan atur ukurannya sendiri. Tekan “Coba lagi” kalau internet sudah aktif.`, true);
 }
 
-function canvasSize(portrait){ const L = 1280, S = 960; return portrait ? [S, L] : [L, S]; }
+function canvasSize(portrait){ return portrait ? [960, 1280] : [1280, 960]; }
+function setSize(W, H){ if (cv.width !== W || cv.height !== H) { cv.width = ov.width = W; cv.height = ov.height = H; $('#fxStage').style.aspectRatio = `${W}/${H}`; } }
+
 async function startCam(){
-  stopCam(); setNotice('');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setNotice('Kamera live belum bisa dipakai di halaman ini. Pakai tombol “Foto pakai kamera HP” atau “Upload foto”, atau buka situs lewat HTTPS di Safari/Chrome.'); drawIdle(); return; }
+  stopCam(); setNotice(X.lmState === 'fail' ? $('#fxNoticeTxt').textContent : '', X.lmState === 'fail');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camFail('Kamera live belum bisa dipakai di halaman ini (hanya jalan di HTTPS dan bukan di preview). Pakai “Foto pakai kamera HP” atau “Upload foto”.'); return; }
   try {
     X.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: X.facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
     if (FS.route !== 'filter') { stopCam(); return; }
     video.srcObject = X.stream; await video.play().catch(() => {});
-    $('#fxEmpty').hidden = true; X.lastT = -1; loop();
+    $('#fxEmpty').hidden = true; X.lastT = -1; X.sm = []; loop();
   } catch (e) {
-    X.stream = null; drawIdle();
-    setNotice(e && e.name === 'NotAllowedError' ? 'Akses kamera ditolak. Izinkan kamera di pengaturan browser, atau pakai “Foto pakai kamera HP” / “Upload foto”.' : 'Kamera live tidak bisa dibuka di sini. Pakai “Foto pakai kamera HP” atau “Upload foto”, atau buka situs ini langsung di browser lewat HTTPS.');
+    X.stream = null;
+    camFail(e && e.name === 'NotAllowedError' ? 'Akses kamera ditolak. Izinkan kamera di pengaturan browser, atau pakai “Foto pakai kamera HP” / “Upload foto”.' : 'Kamera live tidak bisa dibuka di sini. Pakai “Foto pakai kamera HP” atau “Upload foto”, atau buka situs lewat HTTPS.');
   }
 }
+function camFail(m){ $('#fxEmpty').hidden = false; setNotice(m, false); }
 function stopCam(){ if (X.stream) { X.stream.getTracks().forEach(t => t.stop()); X.stream = null; } if (video) video.srcObject = null; cancelAnimationFrame(X.raf); }
-function drawIdle(){ $('#fxEmpty').hidden = false; }
 
-/* gambar sumber (video / gambar) ke kanvas dengan crop "cover", dan petakan titik normalisasi → piksel kanvas */
+/* ---- geometri ---- */
 function fit(srcW, srcH, W, H, mirror){
   const s = Math.max(W / srcW, H / srcH), dw = srcW * s, dh = srcH * s, dx = (W - dw) / 2, dy = (H - dh) / 2;
   const map = (nx, ny) => { let x = dx + nx * dw; const y = dy + ny * dh; if (mirror) x = W - x; return [x, y]; };
   return { dx, dy, dw, dh, map };
 }
-function drawFrame(src, sw, sh, mirror, t, faces, W, H){
+function manualGeo(W, H){ const p = X.pose; return { E: { x: p.cx * W, y: p.cy * H }, roll: p.roll, u: p.u * W, a: Object.assign({}, FS._fx.DEMO, { mo: 0 }) }; }
+function smoothGeo(i, g){
+  const p = X.sm[i]; if (!p) { X.sm[i] = g; return g; }
+  const k = .55; g.E = { x: lerp(p.E.x, g.E.x, k), y: lerp(p.E.y, g.E.y, k) }; g.u = lerp(p.u, g.u, k);
+  let d = g.roll - p.roll; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; g.roll = p.roll + d * k; g.a.mo = lerp(p.a.mo, g.a.mo, .5);
+  X.sm[i] = g; return g;
+}
+function paintFrame(src, sw, sh, mirror, t, faces, W, H, live){
   const f = fit(sw, sh, W, H, mirror);
   ctx.save(); if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); ctx.drawImage(src, W - f.dx - f.dw, f.dy, f.dw, f.dh); } else ctx.drawImage(src, f.dx, f.dy, f.dw, f.dh); ctx.restore();
-  const fl = X.filter ? FILTERS[X.filter - 1] : null;
-  if (fl) faces.forEach(lm => paintFilter(ctx, fl, geometry(lm, W, H, f.map), t));
+  octx.clearRect(0, 0, W, H);
+  const fl = X.filter ? FILTERS[X.filter - 1] : null; if (!fl) return;
+  if (faces) faces.forEach((lm, i) => { let g = geometry(lm, W, H, f.map); if (live) g = smoothGeo(i, g); paintFilter(ctx, fl, g, t); });
+  else {
+    if (X.auto && (live ? performance.now() - X.autoT > 140 : X.autoDo)) { X.autoT = performance.now(); X.autoDo = false; skinFind(W, H); }
+    paintFilter(ctx, fl, manualGeo(W, H), t);
+    const g = manualGeo(W, H); octx.save(); octx.translate(g.E.x, g.E.y); octx.rotate(g.roll); octx.scale(g.u, g.u); octx.setLineDash([.04, .03]); octx.lineWidth = .014; octx.strokeStyle = 'rgba(255,255,255,.85)'; octx.beginPath(); octx.ellipse(0, .12, .5, .66, 0, 0, TAU); octx.stroke(); octx.restore();
+  }
+}
+
+/* cari wajah kasar lewat warna kulit — hanya dipakai saat pelacak AI tidak tersedia */
+function skinFind(W, H){
+  const sw = 72, sh = Math.round(72 * H / W); sc.width = sw; sc.height = sh; sctx.drawImage(cv, 0, 0, sw, sh);
+  let d; try { d = sctx.getImageData(0, 0, sw, sh).data; } catch (e) { return; }
+  const m = new Uint8Array(sw * sh);
+  for (let i = 0; i < sw * sh; i++) { const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], y = .299 * r + .587 * g + .114 * b, cr = 128 + .5 * r - .4187 * g - .0813 * b, cb = 128 - .1687 * r - .3313 * g + .5 * b; m[i] = (y > 55 && cr > 136 && cr < 174 && cb > 84 && cb < 124) ? 1 : 0; }
+  const seen = new Uint8Array(sw * sh); let best = null, bs = 0;
+  for (let s0 = 0; s0 < sw * sh; s0++) {
+    if (!m[s0] || seen[s0]) continue; const q = [s0]; seen[s0] = 1; let n = 0, x0 = sw, x1 = 0, y0 = sh, y1 = 0, pts = [];
+    while (q.length) { const p = q.pop(), x = p % sw, y = (p / sw) | 0; n++; pts.push(p); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= sw || ny >= sh) return; const j = ny * sw + nx; if (m[j] && !seen[j]) { seen[j] = 1; q.push(j); } }); }
+    const cx = (x0 + x1) / 2 / sw, cy = (y0 + y1) / 2 / sh, sco = n / (1 + 6 * ((cx - .5) ** 2 + (cy - .45) ** 2));
+    if (n > sw * sh * .025 && sco > bs) { bs = sco; best = { pts, x0, x1, y0, y1, sw, sh }; }
+  }
+  if (!best) return;
+  const rows = {}; best.pts.forEach(p => { const y = (p / sw) | 0, x = p % sw; (rows[y] = rows[y] || [1e9, -1, 0, 0]); const r = rows[y]; if (x < r[0]) r[0] = x; if (x > r[1]) r[1] = x; r[2] += x; r[3]++; });
+  const top = best.y0, hh = Math.max(4, (best.y1 - best.y0) * .55); let wmax = 0, cxs = 0, cn = 0;
+  for (let y = top; y < top + hh; y++) { const r = rows[y]; if (!r) continue; wmax = Math.max(wmax, r[1] - r[0] + 1); cxs += r[2]; cn += r[3]; }
+  if (!cn || wmax < 4) return;
+  const u = Math.min(.8, Math.max(.16, (wmax / sw) * 1.0)), cx = cxs / cn / sw, cy = (top / sh) + (.5 * u * W / H);
+  const k = .3, p = X.pose; p.cx = lerp(p.cx, cx, k); p.cy = lerp(p.cy, cy, k); p.u = lerp(p.u, u, k); $('#fxSize').value = Math.round(p.u * 100);
 }
 
 function loop(){
   X.raf = requestAnimationFrame(loop);
   if (!video || video.readyState < 2 || !video.videoWidth) return;
-  const vw = video.videoWidth, vh = video.videoHeight, [W, H] = canvasSize(vh > vw);
-  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; cv.style.aspectRatio = `${W}/${H}`; $('#fxStage').style.aspectRatio = `${W}/${H}`; }
-  if (X.lm && video.currentTime !== X.lastT) {
-    X.lastT = video.currentTime;
-    try { if (X.lmMode !== 'VIDEO') { X.lm.setOptions({ runningMode: 'VIDEO' }); X.lmMode = 'VIDEO'; } const r = X.lm.detectForVideo(video, performance.now()); X.faces = r.faceLandmarks || []; } catch (e) { X.faces = []; }
-    if (X.filter && X.lmState === 'ready') setHint(X.faces.length ? '' : 'Arahkan wajahmu ke kamera 🙂');
-    else if (X.lmState === 'ready') setHint('');
-  }
-  drawFrame(video, vw, vh, X.facing === 'user', performance.now() / 1000, X.filter ? X.faces : [], W, H);
+  const vw = video.videoWidth, vh = video.videoHeight, [W, H] = canvasSize(vh > vw); setSize(W, H);
+  let faces = null;
+  if (usingMP()) {
+    if (video.currentTime !== X.lastT) {
+      X.lastT = video.currentTime;
+      try { if (X.lmMode !== 'VIDEO') { X.lm.setOptions({ runningMode: 'VIDEO' }); X.lmMode = 'VIDEO'; } X.faces = X.lm.detectForVideo(video, performance.now()).faceLandmarks || []; X.fails = 0; }
+      catch (e) { X.faces = []; if (++X.fails >= 6) fallbackCpu(); }
+    }
+    faces = X.faces; if (X.filter) setHint(faces.length ? '' : 'Arahkan wajahmu ke kamera 🙂'); else setHint('');
+  } else setHint(X.filter ? 'Geser filter ke wajahmu, atur ukuran dengan slider' : '');
+  paintFrame(video, vw, vh, X.facing === 'user', performance.now() / 1000, faces, W, H, true);
+}
+async function fallbackCpu(){
+  if (X.delegate === 'CPU' || !X.mk) { X.lm = null; X.lmState = 'fail'; syncPanel(); setNotice('Pelacak wajah berhenti bekerja di perangkat ini. Pakai mode manual (geser dan atur ukuran filter).', true); return; }
+  X.lmState = 'loading'; syncPanel(); X.delegate = 'CPU'; try { X.lm = await X.mk('CPU'); X.lmMode = 'VIDEO'; X.fails = 0; X.lmState = 'ready'; } catch (e) { X.lm = null; X.lmState = 'fail'; } syncPanel();
 }
 
+/* ---- jepret ---- */
 async function shoot(){
   if (X.busy) return;
   if (!X.stream) { FS.toast('Kamera live belum aktif. Pakai “Foto pakai kamera HP” atau “Upload foto” ya'); return; }
@@ -335,31 +478,53 @@ async function shoot(){
   if (X.timer) for (let n = X.timer; n > 0; n--) { cnt.textContent = n; cnt.hidden = false; cnt.classList.remove('pop'); void cnt.offsetWidth; cnt.classList.add('pop'); await new Promise(r => setTimeout(r, 1000)); }
   cnt.hidden = true;
   const fl = $('#fxFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const blob = await FS.toBlob(cv); X.busy = false; finish(blob);
+  // simpan frame mentah supaya filter masih bisa diganti setelah jepret
+  const raw = document.createElement('canvas'), vw = video.videoWidth, vh = video.videoHeight; raw.width = vw; raw.height = vh; const rc = raw.getContext('2d');
+  if (X.facing === 'user') { rc.translate(vw, 0); rc.scale(-1, 1); } rc.drawImage(video, 0, 0);
+  const faces = usingMP() ? (X.faces || []).map(lm => lm.map(p => ({ x: X.facing === 'user' ? 1 - p.x : p.x, y: p.y, z: p.z }))) : null;
+  X.busy = false; stopCam(); X.still = raw; X.stillFaces = faces; X.mode = 'still'; X.has = true; X.sm = [];
+  showBar(true); drawStill(); FS.confetti && FS.confetti();
 }
-function finish(blob){ X.result = blob; stopCam(); showBar(true); FS.confetti && FS.confetti(); }
 function showBar(on){ $('#fxCtl').hidden = on; $('#fxBar').hidden = !on; }
 
-/* foto dari kamera bawaan HP / galeri → deteksi wajah mode IMAGE */
+/* ---- foto dari kamera HP / galeri ---- */
 async function loadStill(file){
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-    X.still = bmp; X.mode = 'still'; stopCam(); setNotice('');
-    await ensureLandmarker(); if (!X.lm) { const t0 = Date.now(); while (X.lmState === 'loading' && Date.now() - t0 < 20000) await new Promise(r => setTimeout(r, 200)); }
-    renderStill();
+    stopCam(); X.still = bmp; X.stillFaces = null; X.mode = 'still'; X.has = true; X.autoDo = true; X.sm = []; setNotice('');
+    $('#fxEmpty').hidden = true; showBar(true); drawStill();
+    if (!X.lm) ensureLandmarker();
+    await detectStill();
   } catch (e) { FS.toast('Foto tidak bisa dibuka'); }
 }
-async function renderStill(){
+async function detectStill(){
+  if (!X.still || !usingMP()) return;
+  try { if (X.lmMode !== 'IMAGE') { await X.lm.setOptions({ runningMode: 'IMAGE' }); X.lmMode = 'IMAGE'; } X.stillFaces = X.lm.detect(X.still).faceLandmarks || []; } catch (e) { X.stillFaces = null; }
+  drawStill();
+}
+function drawStill(){
   const bmp = X.still; if (!bmp) return;
-  const [W, H] = canvasSize(bmp.height > bmp.width); cv.width = W; cv.height = H; $('#fxStage').style.aspectRatio = `${W}/${H}`; $('#fxEmpty').hidden = true;
-  let faces = [];
-  if (X.lm) { try { if (X.lmMode !== 'IMAGE') { await X.lm.setOptions({ runningMode: 'IMAGE' }); X.lmMode = 'IMAGE'; } faces = X.lm.detect(bmp).faceLandmarks || []; } catch (e) {} }
-  drawFrame(bmp, bmp.width, bmp.height, false, 1.2, X.filter ? faces : [], W, H);
-  setHint(X.filter && X.lm && !faces.length ? 'Wajah tidak terdeteksi di foto ini' : (X.filter && !X.lm ? 'Pelacak wajah belum siap' : ''));
-  X.result = await FS.toBlob(cv); showBar(true);
+  const w = bmp.width || bmp.videoWidth, h = bmp.height || bmp.videoHeight, [W, H] = canvasSize(h > w); setSize(W, H); $('#fxEmpty').hidden = true;
+  const faces = usingMP() && X.stillFaces && X.stillFaces.length ? X.stillFaces : null;
+  paintFrame(bmp, w, h, false, 1.2, faces, W, H, false); syncPanel();
+  setHint(X.filter && usingMP() && X.stillFaces && !X.stillFaces.length ? 'Wajah tidak terdeteksi, atur filter secara manual ✋' : '');
 }
 
-/* untuk uji otomatis */
-FS._fx = { geometry, paintFilter, DEMO, X };
+/* ---- geser & cubit untuk mode manual ---- */
+function bindPointer(){
+  const el = $('#fxStage');
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+  el.addEventListener('pointerdown', e => { if (usingMP() && !(X.mode === 'still' && (!X.stillFaces || !X.stillFaces.length))) return; el.setPointerCapture(e.pointerId); X.ptr.set(e.pointerId, pos(e)); X.auto = false; $('#fxAuto').checked = false; X.pinch = 0; });
+  el.addEventListener('pointermove', e => {
+    if (!X.ptr.has(e.pointerId)) return; const n = pos(e), o = X.ptr.get(e.pointerId); X.ptr.set(e.pointerId, n);
+    if (X.ptr.size === 1) { X.pose.cx += n.x - o.x; X.pose.cy += n.y - o.y; }
+    else { const [a, b] = [...X.ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (X.pinch) X.pose.u = Math.min(.9, Math.max(.12, X.pose.u * d / X.pinch)); X.pinch = d; $('#fxSize').value = Math.round(X.pose.u * 100); }
+    redraw();
+  });
+  const up = e => { X.ptr.delete(e.pointerId); X.pinch = 0; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('wheel', e => { if (usingMP()) return; e.preventDefault(); X.pose.u = Math.min(.9, Math.max(.12, X.pose.u * (e.deltaY < 0 ? 1.05 : .95))); $('#fxSize').value = Math.round(X.pose.u * 100); X.auto = false; $('#fxAuto').checked = false; redraw(); }, { passive: false });
+}
+
+FS._fx = { geometry, paintFilter, DEMO, X, FILTERS };
 })(window.FS);
